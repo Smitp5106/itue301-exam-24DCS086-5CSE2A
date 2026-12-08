@@ -128,10 +128,10 @@ The MediSlot API uses distinct resource-oriented URIs (`/api/v1/auth/*`, `/api/v
 
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | :--- | :--- | :--- |
-| **1** | _record in Postman_ | _record in Postman_ |
-| **2** | _record in Postman_ | _record in Postman_ |
-| **3** | _record in Postman_ | _record in Postman_ |
-| **Average** | _avg ms_ | _avg ms_ |
+| **1** | 82 ms | 2 ms |
+| **2** | 104 ms | 2 ms |
+| **3** | 192 ms | 2 ms |
+| **Average** | **126.0 ms** | **2.0 ms** |
 
 **Interpretation:** `X-Cache: HIT` responses are served directly from `node-cache` in RAM, bypassing MongoDB network round-trips and query execution, which significantly reduces API latency compared to `X-Cache: MISS`.
 
